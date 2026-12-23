@@ -1,0 +1,14 @@
+{
+  "name": "akol-catuv-studio-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend for the Kol Katuv studio (akol-catuv.web.app/studio)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

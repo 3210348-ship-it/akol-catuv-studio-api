@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: akol-catuv-studio
+    runtime: node
+    plan: free
+    region: ohio
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: FIREBASE_PROJECT_ID
+        value: akol-catuv
+      - key: DEFAULT_MODEL
+        value: gemini-2.5-flash
+      - key: CHAT_MODEL
+        value: gemini-2.5-flash
