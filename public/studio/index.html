@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקול כתוב · אולפן תמלול חכם</title>
+<meta name="description" content="הקול כתוב — אולפן תמלול תורני: אימות, תמלול Gemini, עריכה, מקורות וייצוא.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317243A'/%3E%3Cg stroke='%23B99A61' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='20' y1='32' x2='20' y2='32'/%3E%3Cline x1='27' y1='24' x2='27' y2='40'/%3E%3Cline x1='34' y1='18' x2='34' y2='46'/%3E%3Cline x1='41' y1='26' x2='41' y2='38'/%3E%3Cline x1='48' y1='30' x2='48' y2='34'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/tokens.css">
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/screens.css">
+<link rel="stylesheet" href="./css/v2.css">
+<link rel="stylesheet" href="./css/public.css">
+<style>
+  .boot-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:12px;
+    font-family:var(--font-body,Assistant,sans-serif);color:var(--muted,#7B8190);background:var(--bg,#F7F4EE)}
+  .boot-screen .spinner{width:18px;height:18px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:bootspin .7s linear infinite}
+  @keyframes bootspin{to{transform:rotate(360deg)}}
+  .auth-error{display:flex;gap:8px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:10px;
+    background:#FDECEC;border:1px solid #F3C7C7;color:#8A2A2A;font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+  <div id="app" aria-live="polite"></div>
+  <div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

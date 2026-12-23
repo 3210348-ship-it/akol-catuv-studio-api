@@ -1,0 +1,88 @@
+/* ============================================================
+   V2 — public lesson page (shareable, no shell)
+   ============================================================ */
+
+.public { height: 100%; overflow-y: auto; background: var(--paper); }
+.public-bar {
+  display: flex; align-items: center; gap: 10px; padding: 12px 26px;
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 10;
+}
+.public-brand { display: flex; align-items: center; gap: 9px; }
+.public-brand b { font-family: var(--font-display); font-size: var(--fs-16); font-weight: 500; }
+.public-main { max-width: 1120px; margin: 0 auto; padding: 22px 26px 40px; }
+
+.public-hero__cover {
+  position: relative; overflow: hidden; border-radius: var(--r-xl);
+  padding: 34px 34px 28px; color: #F4EFE3;
+  background: linear-gradient(120deg, #17243A, #262a48 58%, #33264a);
+  box-shadow: var(--shadow-md);
+}
+.public-hero__cover--gold { background: linear-gradient(120deg, #2a2215, #4a3a22 58%, #6b5430); }
+.public-hero__cover--violet { background: linear-gradient(120deg, #1c1730, #34294f 58%, #4a3a6b); }
+.public-hero__cover--green { background: linear-gradient(120deg, #132019, #22453a 58%, #2c5847); }
+.public-hero__kicker { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #D9C79A; font-weight: 600; }
+.public-hero__cover h1 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 40px); font-weight: 500; line-height: 1.25; margin-top: 8px; max-width: 26ch; }
+.public-hero__meta { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 11.5px; color: rgba(244,239,227,.66); }
+.public-hero__meta span { display: inline-flex; align-items: center; gap: 5px; }
+.public-hero__actions { display: flex; gap: 9px; margin-top: 22px; flex-wrap: wrap; }
+
+.public-player { margin-top: 16px; padding: 14px 18px 10px; background: linear-gradient(160deg, #17243A, #1d2a44); border-color: rgba(255,255,255,.08); color: #EFECE3; }
+.public-player__top { display: flex; align-items: center; gap: 14px; }
+.public-player .play-btn { width: 42px; height: 42px; background: #F4EFE3; color: var(--navy); }
+.public-player .play-btn:hover { background: #fff; }
+.public-player__now { display: flex; flex-direction: column; min-width: 62px; }
+.public-player__now b { font-variant-numeric: tabular-nums; font-size: 13px; }
+.public-player__now span { color: rgba(239,236,227,.5); }
+.public-wave { position: relative; flex: 1; height: 54px; cursor: pointer; overflow: hidden; border-radius: 6px; }
+.public-wave canvas { width: 100%; height: 54px; display: block; }
+.public-wave__fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: rgba(185,154,97,.13); pointer-events: none; border-inline-end: 1px solid rgba(217,199,154,.8); }
+.public-player .btn { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #EFECE3; }
+.public-chapters { display: flex; gap: 5px; overflow-x: auto; padding: 10px 0 4px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.08); }
+.public-chapter { display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 7px; font-size: 10.5px; color: rgba(239,236,227,.7); white-space: nowrap; flex: none; }
+.public-chapter:hover { background: rgba(255,255,255,.08); color: #fff; }
+.public-chapter span { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; font-size: 8px; }
+.public-chapter b { font-weight: 400; }
+.public-chapter time { color: rgba(239,236,227,.4); font-size: 9px; direction: ltr; }
+
+.public-cols { display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--gap); margin-top: 22px; align-items: start; }
+.public-transcript { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 20px 24px 28px; box-shadow: var(--shadow-xs); }
+.public-section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.public-section-head h2 { font-family: var(--font-display); font-size: var(--fs-20); font-weight: 500; }
+.public-para { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 11px 10px; border-radius: 9px; cursor: pointer; border: 1px solid transparent; }
+.public-para:hover { background: var(--surface-2); }
+.public-para time { font-size: 10px; color: var(--muted-2); direction: ltr; padding-top: 5px; }
+.public-para p { font-size: calc(16px * var(--fs-scale)); line-height: 1.95; color: var(--ink-soft); }
+.public-para.is-active { background: var(--gold-soft); border-color: rgba(185,154,97,.28); }
+.public-para.is-active time { color: var(--gold-ink); }
+
+.public-side { display: flex; flex-direction: column; gap: 14px; }
+.public-sources .source-row { border-bottom: 1px dashed var(--line); border-radius: 0; }
+.public-sources .source-row:last-of-type { border-bottom: 0; }
+.public-sources .source-row__main { padding: 9px 2px; }
+.public-cta { background: linear-gradient(150deg, var(--violet-soft), var(--surface)); border-color: rgba(118,96,168,.22); }
+.public-cta h3 { font-family: var(--font-display); font-size: var(--fs-20); font-weight: 500; line-height: 1.35; margin: 6px 0; }
+.public-cta p { margin-bottom: 12px; line-height: 1.65; }
+.public-foot { display: flex; align-items: center; gap: 10px; max-width: 1120px; margin: 0 auto; padding: 0 26px 26px; font-size: 10px; color: var(--muted-2); flex-wrap: wrap; }
+.public-foot span { display: inline-flex; align-items: center; gap: 4px; }
+
+@media (max-width: 1100px) {
+  .public-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .public-bar { padding: 10px 14px; flex-wrap: nowrap; overflow-x: auto; }
+  .public-bar .badge { display: none; }
+  .public-brand b { white-space: nowrap; }
+  .public-bar .btn { flex: none; font-size: 11px; padding: 0 10px; }
+  .public-main { padding: 16px 14px 30px; }
+  .public-hero__cover { padding: 24px 20px 22px; }
+  .public-transcript { padding: 14px 12px 20px; }
+  .public-para { grid-template-columns: 1fr; gap: 3px; }
+  .public-para time { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .public-hero__meta { gap: 10px; }
+  .public-player__top { gap: 9px; }
+  .public-wave { height: 42px; }
+  .public-wave canvas { height: 42px; }
+}

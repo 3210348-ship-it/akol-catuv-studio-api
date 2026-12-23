@@ -635,6 +635,42 @@ async function handleChat(req, res, user) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Optional static hosting of the studio frontend (./public/studio)    */
+/* ------------------------------------------------------------------ */
+const PUBLIC_DIR = fileURLToPath(new URL('./public/', import.meta.url));
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json', '.map': 'application/json'
+};
+
+function serveStatic(req, res, path) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+  if (path !== '/' && !path.startsWith('/studio')) return false;
+  let rel = path === '/' ? '/studio/' : path;
+  try { rel = decodeURIComponent(rel); } catch { return false; }
+  if (rel.includes('..') || rel.includes('\0')) return false;
+  let filePath = rel.endsWith('/') ? rel + 'index.html' : rel;
+  let abs = PUBLIC_DIR + filePath.replace(/^\/+/, '');
+  try {
+    let stat = fs.existsSync(abs) ? fs.statSync(abs) : null;
+    if (stat && stat.isDirectory()) { abs = abs.replace(/\/+$/, '') + '/index.html'; stat = fs.statSync(abs); }
+    if (!stat || !stat.isFile()) return false;
+    const ext = (abs.match(/\.[a-z0-9]+$/i) || [''])[0].toLowerCase();
+    res.writeHead(200, {
+      'content-type': MIME[ext] || 'application/octet-stream',
+      'content-length': stat.size,
+      'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=300'
+    });
+    if (req.method === 'HEAD') { res.end(); return true; }
+    fs.createReadStream(abs).pipe(res);
+    return true;
+  } catch { return false; }
+}
+
+/* ------------------------------------------------------------------ */
 /* HTTP server                                                         */
 /* ------------------------------------------------------------------ */
 const CORS = {
@@ -662,8 +698,10 @@ const server = http.createServer(async (req, res) => {
         defaultModel: DEFAULT_MODEL
       });
     }
-    if (req.method === 'GET' && (path === '/' || path === '/studio')) {
-      return send(res, 200, { status: 'ok', service: 'akol-catuv-studio-api', health: '/api/health' });
+    if (serveStatic(req, res, path)) return;
+    if (req.method === 'GET' && path === '/studio') {
+      res.writeHead(301, { location: '/studio/' });
+      return res.end();
     }
     if (req.method === 'POST' && path === '/api/transcribe') {
       const user = await requireUser(req, res);
