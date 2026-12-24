@@ -23,6 +23,10 @@ export const API_BASE = (() => {
     const q = new URLSearchParams(location.search).get('api');
     if (q) return q.replace(/\/$/, '');
   } catch { /* ignore */ }
+  try {
+    const h = (location.hostname || '').toLowerCase();
+    if (h.indexOf('hakol-ktov-studio-api') === 0) return location.origin;
+  } catch { /* ignore */ }
   return STUDIO_API;
 })();
 
